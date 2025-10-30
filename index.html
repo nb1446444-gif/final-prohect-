@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Special Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Code */
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif; /* Default font - English */
+            background: linear-gradient(to bottom, #e0b0ff, #c3a1e0); /* Soft purple gradient */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Hide overflow from hearts */
+        }
+
+        /* Specific styles for Arabic text elements */
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl; /* Right-to-left for Arabic */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px; /* Adjust as needed for mobile view */
+            height: 100vh; /* Full viewport height for pages */
+            display: flex;
+            flex-direction: column; /* Changed to column for better vertical centering */
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease-in-out;
+            background: transparent; /* Background handled by container body */
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Hearts Background - Enhanced */
+        .hearts-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1; /* Behind other content */
+        }
+
+        .hearts-background::before, .hearts-background::after {
+            content: '';
+            position: absolute;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF" opacity="0.4"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center center;
+            background-size: contain;
+            animation: floatHearts 20s infinite linear forwards;
+        }
+
+        .hearts-background::before {
+            width: 80px; height: 80px;
+            top: 10%; left: 10%;
+            animation-duration: 18s;
+            animation-delay: 0s;
+            opacity: 0.6;
+        }
+        .hearts-background::after {
+            width: 60px; height: 60px;
+            top: 50%; left: 80%;
+            animation-duration: 22s;
+            animation-delay: 5s;
+            opacity: 0.5;
+        }
+        /* Additional hearts for more density */
+        .hearts-background .heart-extra-1 {
+            position: absolute;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF" opacity="0.3"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center center;
+            background-size: contain;
+            animation: floatHearts 25s infinite linear forwards;
+            width: 70px; height: 70px;
+            top: 30%; left: 30%;
+            animation-delay: 2s;
+            opacity: 0.4;
+        }
+        .hearts-background .heart-extra-2 {
+            position: absolute;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF" opacity="0.25"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center center;
+            background-size: contain;
+            animation: floatHearts 15s infinite linear forwards;
+            width: 50px; height: 50px;
+            top: 70%; left: 5%;
+            animation-delay: 7s;
+            opacity: 0.3;
+        }
+
+
+        @keyframes floatHearts {
+            0% { transform: translate(0, 100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translate(100vw, -100vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+
+        /* General Card Styling */
+        .card {
+            background-color: rgba(255, 255, 255, 0.85); /* Slightly transparent white */
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 350px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px); /* Frosted glass effect */
+            -webkit-backdrop-filter: blur(8px); /* For Safari */
+        }
+
+        .card-title {
+            font-family: 'Dancing Script', cursive; /* Keep Dancing Script for titles */
+            font-size: 2.2em;
+            color: #8a2be2; /* Violet */
+            margin-bottom: 20px;
+        }
+
+        .heart-emoji {
+            color: #e91e63; /* Pink heart */
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+        .star-emoji {
+            color: #ffeb3b; /* Yellow star */
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+        .hand-emoji {
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+        .emoji-icon {
+            font-size: 1.5em;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+
+        /* Password Page Specific */
+        #password-page {
+            justify-content: center;
+        }
+
+        #password-input {
+            width: calc(100% - 20px);
+            padding: 12px 10px;
+            margin-bottom: 20px;
+            border: 2px solid #a37ddc; /* Light purple border */
+            border-radius: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        #password-input:focus {
+            border-color: #8a2be2; /* Darker purple on focus */
+        }
+
+        .next-button {
+            background-color: #8a2be2; /* Violet */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .next-button:hover {
+            background-color: #7b22d1; /* Darker violet */
+            transform: translateY(-2px);
+        }
+
+        /* Love Letter Page Specific */
+        #love-letter-page .header-text,
+        #memories-page .header-text,
+        #final-message-page .header-text {
+            position: absolute;
+            top: 50px; /* Adjust position as needed */
+            font-family: 'Dancing Script', cursive; /* Keep for English headers */
+            font-size: 2.5em;
+            color: #8a2be2; /* Violet */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        #love-letter-page .header-text.arabic-header { /* Specific for Arabic header */
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .love-message {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Memories Page Specific */
+        .music-player {
+            display: flex;
+            align-items: center;
+            background-color: #a37ddc; /* Light purple background */
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            color: white;
+            width: calc(100% - 30px); /* Adjust width */
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .artist-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .song-info {
+            flex-grow: 1;
+            text-align: left; /* Keep LTR for song info */
+        }
+
+        .song-title {
+            font-weight: bold;
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        .artist-name {
+            margin: 0;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .current-time, .total-time {
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin: 0 5px;
+        }
+        .progress-bar {
+            flex-grow: 1;
+            height: 5px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            margin: 0 10px;
+            position: relative;
+            max-width: 150px;
+        }
+        .progress {
+            height: 100%;
+            width: 0%; /* Will be updated by JS */
+            background-color: #f7d7ff; /* Lighter purple */
+            border-radius: 5px;
+        }
+        .play-pause-buttons {
+            display: flex;
+            margin-top: 5px; /* For smaller screens */
+        }
+        .control-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .control-btn img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1); /* Make icons white */
+        }
+
+
+        /* Image Gallery - Increased Size */
+        .image-gallery {
+            position: relative;
+            width: 100%; /* Increased width */
+            max-width: 350px; /* Increased max-width */
+            height: 250px; /* Increased height */
+            margin: 25px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .gallery-img.active {
+            opacity: 1;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(138, 43, 226, 0.7); /* Semi-transparent violet */
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            z-index: 5;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-arrow:hover {
+            background-color: rgba(138, 43, 226, 0.9);
+        }
+
+        .nav-arrow.left {
+            left: 10px;
+        }
+
+        .nav-arrow.right {
+            right: 10px;
+        }
+
+        .time-together {
+            font-size: 1.1em;
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Final Message Page Specific */
+        .final-message-card {
+            padding: 40px 30px;
+        }
+
+        .final-message-text {
+            font-family: 'Dancing Script', cursive; /* Keep for English final message */
+            font-size: 2.5em;
+            color: #8a2be2;
+            line-height: 1.4;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+        .final-message-text.arabic-text { /* Specific for Arabic final message */
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.2em; /* Adjusted for better fit with Arabic */
+        }
+
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px;
+            }
+            .card-title {
+                font-size: 1.8em;
+            }
+            .next-button {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+            .love-message, .time-together {
+                font-size: 1em;
+            }
+            .music-player {
+                padding: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .artist-img {
+                margin-right: 10px;
+            }
+            .song-info {
+                text-align: center;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .controls {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                width: 100%;
+            }
+            .progress-bar {
+                max-width: none;
+            }
+            .final-message-text {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page active" id="password-page">
+            <div class="card password-card">
+                <p class="card-title">Enter Password <span class="heart-emoji">💖</span></p>
+                <input type="password" id="password-input" placeholder="Enter your secret...">
+                <button class="next-button" onclick="checkPassword()">Unlock <span class="heart-emoji">💜</span></button>
+            </div>
+            <div class="hearts-background">
+                <div class="heart-extra-1"></div>
+                <div class="heart-extra-2"></div>
+            </div>
+        </div>
+
+        <div class="page" id="love-letter-page">
+            <div class="header-text arabic-text">Our Story <span class="heart-emoji">💖</span></div>
+            <div class="card love-letter-card">
+                <p class="card-title"><span class="emoji-icon">✉️</span> My Love Letter</p>
+                <p class="love-message arabic-text">
+                    من أول لحظة شوفتك فيها،<br>
+                    حسّيت إن حياتي اتلونت بالفرحة والضحك والراحة. <span class="heart-emoji">💜</span><br><br>
+                    إنت حكايتي المفضّلة، وأجمل لحن في قلبي،<br>
+                    وحتفضل طول العمر الشخص اللي قلبي اختاره. <span class="star-emoji">💫</span>
+                </p>
+                <button class="next-button" onclick="nextPage()">Next <span class="star-emoji">⭐</span></button>
+            </div>
+            <div class="hearts-background">
+                <div class="heart-extra-1"></div>
+                <div class="heart-extra-2"></div>
+            </div>
+        </div>
+
+        <div class="page" id="memories-page">
+            <div class="header-text arabic-text">Our Memories <span class="heart-emoji">💖</span></div>
+            <div class="card memories-card">
+                <div class="music-player">
+                    <img src="artist.jpg" alt="Artist" class="artist-img">
+                    <div class="song-info">
+                        <p class="song-title">W Lessa</p>
+                        <p class="artist-name">Ramy Sabry</p>
+                    </div>
+                    <div class="controls">
+                        <span id="current-time-display" class="current-time">0:00</span>
+                        <div class="progress-bar" id="progress-bar-container">
+                            <div class="progress" id="progress-indicator"></div>
+                        </div>
+                        <span id="total-time-display" class="total-time">0:00</span>
+                        <div class="play-pause-buttons">
+                            <button class="control-btn" id="play-button"><img src="https://img.icons8.com/ios-filled/24/ffffff/play--v1.png" alt="Play"></button>
+                            <button class="control-btn" id="pause-button" style="display: none;"><img src="https://img.icons8.com/ios-filled/24/ffffff/pause.png" alt="Pause"></button>
+                        </div>
+                    </div>
+                </div>
+                <audio id="my-audio" src="my_song.mp3" preload="metadata"></audio>
+
+                <div class="image-gallery">
+                    <button class="nav-arrow left" onclick="changeImage(-1)">&lt;</button>
+                    <img src="memory1.jpg" alt="Memory Image 1" class="gallery-img active">
+                    <img src="memory2.jpg" alt="Memory Image 2" class="gallery-img">
+                    <img src="memory3.jpg" alt="Memory Image 3" class="gallery-img">
+                    <img src="memory4.jpg" alt="Memory Image 4" class="gallery-img">
+                    <img src="memory5.jpg" alt="Memory Image 5" class="gallery-img">
+                    <img src="memory6.jpg" alt="Memory Image 6" class="gallery-img">
+                    <img src="memory7.jpg" alt="Memory Image 7" class="gallery-img">
+                    <img src="memory8.jpg" alt="Memory Image 8" class="gallery-img">
+                    <img src="memory9.jpg" alt="Memory Image 9" class="gallery-img">
+                    <img src="memory10.jpg" alt="Memory Image 10" class="gallery-img">
+                    <img src="memory11.jpg" alt="Memory Image 11" class="gallery-img">
+                    <img src="memory12.jpg" alt="Memory Image 12" class="gallery-img">
+                    <img src="memory13.jpg" alt="Memory Image 13" class="gallery-img">
+                    <button class="nav-arrow right" onclick="changeImage(1)">&gt;</button>
+                </div>
+                <p class="time-together">
+                    We've been together since <span class="heart-emoji">💜</span><br>
+                    <span id="days-together">15/4/2021</span> <span class="heart-emoji">💜</span>
+                </p>
+                <button class="next-button" onclick="nextPage()">Next <span class="heart-emoji">💖</span></button>
+            </div>
+            <div class="hearts-background">
+                <div class="heart-extra-1"></div>
+                <div class="heart-extra-2"></div>
+            </div>
+        </div>
+
+        <div class="page" id="final-message-page">
+            <div class="header-text arabic-text">Forever & Always <span class="heart-emoji">💜</span></div>
+            <div class="card final-message-card">
+                <p class="final-message-text arabic-text">
+                    مهما ودّتنا الدنيا ولفّت بينا...<br>
+                    هتفضل دايمًا أغلى حد عندي،<br>
+                    وأمان قلبي، وبيتي اللي برتاح فيه <span class="hand-emoji">🤞</span>
+                </p>
+            </div>
+            <div class="hearts-background">
+                <div class="heart-extra-1"></div>
+                <div class="heart-extra-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* JavaScript Code */
+        let currentPageIndex = 0;
+        const pages = document.querySelectorAll('.page');
+        const passwordInput = document.getElementById('password-input');
+        const correctPassword = 'love'; // You can change this password
+
+        // Image Gallery
+        let currentImageIndex = 0;
+        const galleryImages = document.querySelectorAll('.gallery-img');
+
+        // Audio Player elements
+        const myAudio = document.getElementById('my-audio');
+        const playButton = document.getElementById('play-button');
+        const pauseButton = document.getElementById('pause-button');
+        const currentTimeDisplay = document.getElementById('current-time-display');
+        const totalTimeDisplay = document.getElementById('total-time-display');
+        const progressBarContainer = document.getElementById('progress-bar-container');
+        const progressIndicator = document.getElementById('progress-indicator');
+
+
+        // Function to show a specific page
+        function showPage(index) {
+            pages.forEach((page, i) => {
+                if (i === index) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+            currentPageIndex = index;
+        }
+
+        // Check password for the first page
+        function checkPassword() {
+            if (passwordInput.value.toLowerCase() === correctPassword) {
+                alert('Password Correct! Welcome.'); // Kept English as requested
+                nextPage();
+            } else {
+                alert('Incorrect password. Please try again.'); // Kept English as requested
+                passwordInput.value = ''; // Clear input on wrong password
+            }
+        }
+
+        // Navigate to the next page
+        function nextPage() {
+            if (currentPageIndex < pages.length - 1) {
+                showPage(currentPageIndex + 1);
+                if (currentPageIndex === 2) { // If moving to memories page (index 2)
+                    // updateTimeTogether(); // No longer needed as time is static
+                    showImage(0); // Show first image in gallery
+                    // Ensure audio is reset or paused if navigating away and back
+                    if (myAudio.paused) {
+                         playButton.style.display = 'inline-block';
+                         pauseButton.style.display = 'none';
+                    } else {
+                         playButton.style.display = 'none';
+                         pauseButton.style.display = 'inline-block';
+                    }
+                } else { // If navigating away from memories page, pause audio
+                    if (!myAudio.paused) {
+                        myAudio.pause();
+                    }
+                }
+            }
+        }
+
+        // Image gallery functions
+        function showImage(index) {
+            galleryImages.forEach((img, i) => {
+                if (i === index) {
+                    img.classList.add('active');
+                } else {
+                    img.classList.remove('active');
+                }
+            });
+            currentImageIndex = index;
+        }
+
+        function changeImage(direction) {
+            let newIndex = currentImageIndex + direction;
+            if (newIndex < 0) {
+                newIndex = galleryImages.length - 1;
+            } else if (newIndex >= galleryImages.length) {
+                newIndex = 0;
+            }
+            showImage(newIndex);
+        }
+
+        // Function to format time for display
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00"; // Handle cases where duration is not yet available
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        // Event Listeners for Audio Player
+        playButton.addEventListener('click', () => {
+            myAudio.play();
+            playButton.style.display = 'none';
+            pauseButton.style.display = 'inline-block';
+        });
+
+        pauseButton.addEventListener('click', () => {
+            myAudio.pause();
+            pauseButton.style.display = 'none';
+            playButton.style.display = 'inline-block';
+        });
+
+        // Update time and progress bar
+        myAudio.addEventListener('timeupdate', () => {
+            const currentTime = myAudio.currentTime;
+            const duration = myAudio.duration;
+
+            currentTimeDisplay.textContent = formatTime(currentTime);
+
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                progressIndicator.style.width = `${progressPercent}%`;
+            }
+        });
+
+        // When metadata is loaded, set total time
+        myAudio.addEventListener('loadedmetadata', () => {
+            totalTimeDisplay.textContent = formatTime(myAudio.duration);
+        });
+
+        // When audio ends
+        myAudio.addEventListener('ended', () => {
+            pauseButton.style.display = 'none';
+            playButton.style.display = 'inline-block';
+            myAudio.currentTime = 0; // Reset to start
+            progressIndicator.style.width = '0%';
+        });
+
+        // Allow seeking by clicking on the progress bar
+        progressBarContainer.addEventListener('click', (e) => {
+            const width = progressBarContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = myAudio.duration;
+            if (duration) {
+                myAudio.currentTime = (clickX / width) * duration;
+            }
+        });
+
+
+        // Initial setup
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage(0); // Start with the password page
+            // Removed setInterval(updateTimeTogether, 1000); as it's now static
+
+            // Ensure initial display of play/pause button is correct
+            if (myAudio.paused) {
+                playButton.style.display = 'inline-block';
+                pauseButton.style.display = 'none';
+            } else {
+                playButton.style.display = 'none';
+                pauseButton.style.display = 'inline-block';
+            }
+             // Load metadata early for total time display
+            myAudio.load();
+        });
+    </script>
+</body>
+</html>
